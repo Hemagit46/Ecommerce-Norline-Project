@@ -2,7 +2,8 @@ import React, { useEffect, useState } from "react";
 import { useNavigate } from "react-router-dom";
 import ProductCard from "../Components/ProductCard";
 
-const Shirts = ({ onAddToCart }) => {
+const Shirts = ({ onAddToCart, onAddToWishlist }) => {
+
   const navigate = useNavigate();
   const [shirts, setShirts] = useState([]);
   const [loading, setLoading] = useState(true);
@@ -13,13 +14,19 @@ const Shirts = ({ onAddToCart }) => {
         const res = await fetch("http://localhost:9000/api/shirts");
         const data = await res.json();
 
+        // ✅ Normalize product structure
         const shirtsWithImages = data.map((shirt) => ({
-          ...shirt,
-          imageUrl: shirt.imageUrl
+          id: shirt.id,
+          name: shirt.name,
+          price: shirt.price,
+
+          // always produce "image"
+          image: shirt.imageUrl
             ? shirt.imageUrl.startsWith("http")
-              ? shirt.image
+              ? shirt.imageUrl
               : `http://localhost:9000${shirt.imageUrl}`
-            : `http://localhost:9000${shirt.image}`, // fallback
+            : `http://localhost:9000${shirt.image}`,
+
         }));
 
         setShirts(shirtsWithImages);
@@ -65,12 +72,6 @@ const Shirts = ({ onAddToCart }) => {
 
           {/* Sidebar */}
           <aside className="md:col-span-1 space-y-8">
-            <input
-              type="text"
-              placeholder="Search shirts..."
-              className="w-full border px-3 py-2 text-sm focus:outline-none"
-            />
-
             <div>
               <h3 className="font-semibold mb-4 text-sm">MEN</h3>
               <ul className="space-y-2 text-sm">
@@ -92,13 +93,16 @@ const Shirts = ({ onAddToCart }) => {
               <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-8">
                 {shirts.map((shirt) => (
                   <ProductCard
-                    key={shirt.id}
                     product={{
-                      ...shirt,
-                      image: shirt.imageUrl,
+                      id: shirt.id,
+                      name: shirt.name,
+                      price: shirt.price,
+                      image: shirt.image
                     }}
                     onAddToCart={onAddToCart}
+                    onAddToWishlist={onAddToWishlist}
                   />
+
                 ))}
               </div>
             )}

@@ -180,11 +180,7 @@ const ProductDetails = ({ onAddToCart }) => {
           ADD TO CART
         </button>
 
-        <button
-          className="w-full border border-black py-3 rounded"
-        >
-          BUY IT NOW
-        </button>
+       
 
         
         <div className="mt-8 text-sm text-gray-500 space-y-1">

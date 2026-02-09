@@ -17,7 +17,8 @@ public class Product {
     private String description;
     private String image;   // main image
     private String image2;
-    private String image3;// optional second image
+    @SuppressWarnings("unused")
+	private String image3;// optional second image
     private Double price;
     private Double oldPrice; // optional
 

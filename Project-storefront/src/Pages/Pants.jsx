@@ -2,28 +2,32 @@ import React, { useEffect, useState } from "react";
 import { useNavigate } from "react-router-dom";
 import ProductCard from "../Components/ProductCard";
 
-const Pants = ({ onAddToCart }) => {
+const Pants = ({ onAddToCart, onAddToWishlist }) => {
+
   const navigate = useNavigate();
   const [pants, setPants] = useState([]);
   const [loading, setLoading] = useState(true);
 
   useEffect(() => {
+
     const fetchPants = async () => {
       try {
         const res = await fetch("http://localhost:9000/api/pants");
         const data = await res.json();
 
-        const pantsWithImages = data.map((pant) => ({
-          ...pant,
-          imageUrl: pant.imageUrl
-            ? pant.imageUrl.startsWith("http")
-              ? pant.imageUrl
-              : `http://localhost:9000${pant.imageUrl}`
-            : `http://localhost:9000${pant.image}`, // fallback
+        const pantsWithImages = data.map((item) => ({
+          id: item.id,
+          name: item.name,
+          price: item.price,
+          category: "Pants",
+          image: item.imageUrl?.startsWith("http")
+            ? item.imageUrl
+            : `http://localhost:9000${item.imageUrl}`
         }));
 
         setPants(pantsWithImages);
         setLoading(false);
+
       } catch (err) {
         console.error("Error fetching pants:", err);
         setLoading(false);
@@ -31,11 +35,12 @@ const Pants = ({ onAddToCart }) => {
     };
 
     fetchPants();
+
   }, []);
 
   if (loading) {
     return (
-      <div className="h-screen flex items-center justify-center text-sm">
+      <div className="h-screen flex items-center justify-center">
         Loading pants...
       </div>
     );
@@ -51,61 +56,45 @@ const Pants = ({ onAddToCart }) => {
           alt="Pants Banner"
           className="absolute inset-0 w-full h-full object-cover"
         />
-        <div className="absolute inset-0 bg-black/40 flex flex-col items-center justify-center text-white text-center">
-          <h1 className="text-5xl font-serif font-bold mb-2">Pants</h1>
-          <p className="text-sm tracking-wide">
-            Tailored · Casual · Comfort Fit
-          </p>
+        <div className="absolute inset-0 bg-black/40 flex flex-col items-center justify-center text-white">
+          <h1 className="text-5xl font-bold">Pants</h1>
+          <p>Formal · Casual · Comfort Fit</p>
         </div>
       </section>
 
-      {/* Content */}
+      {/* Products */}
       <section className="py-14">
         <div className="max-w-[90%] mx-auto grid grid-cols-1 md:grid-cols-5 gap-6">
 
           {/* Sidebar */}
-          <aside className="md:col-span-1 space-y-8">
-            <input
-              type="text"
-              placeholder="Search pants..."
-              className="w-full border px-3 py-2 text-sm focus:outline-none"
-            />
-
-            <div>
-              <h3 className="font-semibold mb-4 text-sm">MEN</h3>
-              <ul className="space-y-2 text-sm">
-                <li onClick={() => navigate("/shop/suits")} className="cursor-pointer text-gray-600 hover:text-black">Suits</li>
-                <li onClick={() => navigate("/shop/wedding-suits")} className="cursor-pointer text-gray-600 hover:text-black">Wedding Suits</li>
-                <li onClick={() => navigate("/shop/shirts")} className="cursor-pointer text-gray-600 hover:text-black">Shirts</li>
-                <li onClick={() => navigate("/shop/polo-tshirts")} className="cursor-pointer text-gray-600 hover:text-black">Polo T-Shirts</li>
-                <li onClick={() => navigate("/shop/hoodies")} className="cursor-pointer text-gray-600 hover:text-black">Hoodies</li>
-                <li className="cursor-pointer text-black font-medium">Pants</li>
-              </ul>
-            </div>
+          <aside className="md:col-span-1">
+            <ul className="space-y-2 text-sm">
+              <li onClick={() => navigate("/shop/suits")} className="cursor-pointer">Suits</li>
+              <li onClick={() => navigate("/shop/wedding-suits")} className="cursor-pointer">Wedding Suits</li>
+              <li onClick={() => navigate("/shop/shirts")} className="cursor-pointer">Shirts</li>
+              <li onClick={() => navigate("/shop/polo-tshirts")} className="cursor-pointer">Polo T-Shirts</li>
+              <li onClick={() => navigate("/shop/hoodies")} className="cursor-pointer">Hoodies</li>
+              <li className="font-medium">Pants</li>
+            </ul>
           </aside>
 
-          {/* Products */}
-          <div className="md:col-span-4">
-            {pants.length === 0 ? (
-              <p className="text-sm text-gray-500">No pants available.</p>
-            ) : (
-              <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-8">
-                {pants.map((pant) => (
-                  <ProductCard
-                    key={pant.id}
-                    product={{
-                      ...pant,
-                      image: pant.imageUrl,
-                    }}
-                    onAddToCart={onAddToCart}
-                  />
-                ))}
-              </div>
-            )}
+          {/* Cards */}
+          <div className="md:col-span-4 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-8">
+
+            {pants.map((item) => (
+              <ProductCard
+                key={item.id}
+                product={item}
+                onAddToCart={onAddToCart}
+                onAddToWishlist={onAddToWishlist}
+              />
+            ))}
+
           </div>
 
         </div>
       </section>
+
     </div>
   );
 };

@@ -1,7 +1,10 @@
 import React from "react";
+import { useNavigate } from "react-router-dom";
 import { FiPlus, FiMinus, FiTrash2 } from "react-icons/fi";
 
 const Cart = ({ cartItems, setCartItems }) => {
+  const navigate = useNavigate();
+
   const increaseQty = (id) => {
     setCartItems((prev) =>
       prev.map((item) =>
@@ -25,13 +28,28 @@ const Cart = ({ cartItems, setCartItems }) => {
   };
 
   const removeItem = (id) => {
-    setCartItems((prev) => prev.filter((item) => item.id !== id));
+    setCartItems((prev) =>
+      prev.filter((item) => item.id !== id)
+    );
   };
 
   const totalPrice = cartItems.reduce(
     (sum, item) => sum + item.price * item.quantity,
     0
   );
+
+  // ✅ Checkout → Orders
+  const handleCheckout = () => {
+    navigate("/orders", {
+      state: {
+        items: cartItems,
+        total: totalPrice,
+      },
+    });
+
+    // Optional: clear cart after checkout
+    // setCartItems([]);
+  };
 
   if (cartItems.length === 0) {
     return (
@@ -43,7 +61,9 @@ const Cart = ({ cartItems, setCartItems }) => {
 
   return (
     <div className="max-w-6xl mx-auto px-6 py-16">
-      <h1 className="text-3xl font-serif font-bold mb-10">Shopping Cart</h1>
+      <h1 className="text-3xl font-serif font-bold mb-10">
+        Shopping Cart
+      </h1>
 
       <div className="space-y-6">
         {cartItems.map((item) => (
@@ -59,8 +79,12 @@ const Cart = ({ cartItems, setCartItems }) => {
 
             <div className="flex-1">
               <h3 className="font-medium">{item.name}</h3>
-              <p className="text-sm text-gray-500">{item.category}</p>
-              <p className="mt-1 font-semibold">₹{item.price}</p>
+              <p className="text-sm text-gray-500">
+                {item.category}
+              </p>
+              <p className="mt-1 font-semibold">
+                ₹{item.price}
+              </p>
 
               <div className="flex items-center gap-4 mt-4">
                 <button
@@ -100,10 +124,16 @@ const Cart = ({ cartItems, setCartItems }) => {
         <div className="w-80 border p-6">
           <div className="flex justify-between mb-4">
             <span>Total</span>
-            <span className="font-semibold">₹{totalPrice}</span>
+            <span className="font-semibold">
+              ₹{totalPrice}
+            </span>
           </div>
 
-          <button className="w-full bg-black text-white py-3 mt-4">
+          {/* ✅ Checkout Button */}
+          <button
+            onClick={handleCheckout}
+            className="w-full bg-black text-white py-3 mt-4"
+          >
             Checkout
           </button>
         </div>

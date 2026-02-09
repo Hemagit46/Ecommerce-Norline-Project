@@ -19,12 +19,22 @@ const Footer = () => {
         <div>
           <h3 className="text-white text-lg mb-6">INFORMATION</h3>
           <ul className="space-y-3 text-sm">
-            <li className="hover:text-gray-300 cursor-pointer">My Account</li>
-            <li className="hover:text-gray-300 cursor-pointer">Order History</li>
-            <li className="hover:text-gray-300 cursor-pointer">Wishlist</li>
-            <li className="hover:text-gray-300 cursor-pointer">Returns</li>
-            <li className="hover:text-gray-300 cursor-pointer">Privacy Policy</li>
-            <li className="hover:text-gray-300 cursor-pointer">Site Map</li>
+           <li>
+          <a href="/login" className="hover:text-gray-300 cursor-pointer">My Account</a>
+            </li>
+            <li>
+              <a href="/order-history" className="hover:text-gray-300 cursor-pointer">Order History</a>
+            </li>
+            <li>
+              <a href="/wishlist" className="hover:text-gray-300 cursor-pointer">Wishlist</a>
+            </li>
+            <li>
+              <a href="/returns" className="hover:text-gray-300 cursor-pointer">Returns</a>
+            </li>
+            <li>
+              <a href="/sitemap" className="hover:text-gray-300 cursor-pointer">Site Map</a>
+            </li>
+
           </ul>
         </div>
 

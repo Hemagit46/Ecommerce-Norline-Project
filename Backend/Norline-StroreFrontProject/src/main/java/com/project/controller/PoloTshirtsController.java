@@ -7,7 +7,7 @@ import org.springframework.web.bind.annotation.*;
 import java.util.List;
 
 @RestController
-@RequestMapping("/api/polo-tshirts")
+@RequestMapping("/api/polotshirts")
 @CrossOrigin(origins = "http://localhost:5173")
 public class PoloTshirtsController {
 

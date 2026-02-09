@@ -13,14 +13,15 @@ function Navbar({ cartItems }) {
 
   const [searchText, setSearchText] = useState("");
 
-  const products = [
-    { name: "Black Hoodie", link: "/hoodies" },
-    { name: "Wedding Suit", link: "/suits" },
-    { name: "Formal Shirt", link: "/shirts" },
-    { name: "Polo T-Shirt", link: "/shirts" },
-    { name: "Pants", link: "/Pants" },
-    { name: "Blazer", link: "/blazer" },
-  ];
+ const products = [
+  { name: "Suits", link: "/shop/suits" },
+  { name: "Wedding Suits", link: "/shop/weddingsuits" },
+  { name: "Shirts", link: "/shop/shirts" },
+  { name: "Polo T-Shirts", link: "/shop/polotshirts" },
+  { name: "Pants", link: "/shop/pants" },
+  { name: "Hoodies", link: "/shop/hoodies" },
+];
+
 
   const filtered =
     searchText.trim() === ""

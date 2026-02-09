@@ -43,14 +43,12 @@ public class DataLoader implements CommandLineRunner {
 
         // ===== POLO T-SHIRTS =====
         saveProduct("Classic Polo T-Shirt", "Polo T-Shirts", 1499.0,
-                "/images/polotshirts/polotshirts1.jpg",
-                "/images/polotshirts/polotshirts2.jpg",
-                "/images/polotshirts/polotshirts3.jpg");
+                "/images/polotshirts/polo1.jpg",
+                "/images/polotshirts/polo2.jpg",
+                "/images/polotshirts/polo3.jpg");
     }
 
-    // ============================
-    // Reusable Method
-    // ============================
+  
     private void saveProduct(String name, String category, Double price,
                              String img1, String img2, String img3) {
 
