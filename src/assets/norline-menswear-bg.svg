@@ -1,0 +1,46 @@
+<svg viewBox="0 0 1920 1080" xmlns="http://www.w3.org/2000/svg" preserveAspectRatio="xMidYMid slice">
+  <!-- Gradient background -->
+  <defs>
+    <linearGradient id="bgGradient" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" style="stop-color:#1a1a1a;stop-opacity:1" />
+      <stop offset="100%" style="stop-color:#2d2d2d;stop-opacity:1" />
+    </linearGradient>
+    
+    <pattern id="diagonal" x="0" y="0" width="40" height="40" patternUnits="userSpaceOnUse">
+      <line x1="0" y1="0" x2="40" y2="40" stroke="#ffffff" stroke-width="0.5" opacity="0.1"/>
+      <line x1="40" y1="0" x2="0" y2="40" stroke="#ffffff" stroke-width="0.5" opacity="0.1"/>
+    </pattern>
+  </defs>
+  
+  <!-- Main gradient background -->
+  <rect width="1920" height="1080" fill="url(#bgGradient)"/>
+  
+  <!-- Diagonal pattern overlay -->
+  <rect width="1920" height="1080" fill="url(#diagonal)"/>
+  
+  <!-- Decorative geometric shapes representing menswear/fashion -->
+  <g opacity="0.15">
+    <!-- Left side abstract clothing silhouettes -->
+    <rect x="50" y="100" width="250" height="400" fill="none" stroke="#ffffff" stroke-width="2" rx="10"/>
+    <path d="M 175 100 Q 175 150, 150 200 Q 130 250, 175 300 Q 220 250, 200 200 Q 175 150, 175 100" stroke="#ffffff" stroke-width="2" fill="none"/>
+    
+    <!-- Center square representing sophistication -->
+    <rect x="800" y="200" width="300" height="300" fill="none" stroke="#ffffff" stroke-width="2" opacity="0.3"/>
+    <circle cx="950" cy="350" r="80" fill="none" stroke="#ffffff" stroke-width="1.5"/>
+    
+    <!-- Right side abstract shapes -->
+    <polygon points="1700,100 1800,200 1700,400 1600,300" fill="none" stroke="#ffffff" stroke-width="2"/>
+    <line x1="1650" y1="500" x2="1850" y2="700" stroke="#ffffff" stroke-width="1.5"/>
+  </g>
+  
+  <!-- Subtle "Norline" branding in corner -->
+  <text x="50" y="1000" font-family="Arial, sans-serif" font-size="48" font-weight="bold" fill="#ffffff" opacity="0.1">NORLINE</text>
+  
+  <!-- Accent lines suggesting tailored precision -->
+  <g stroke="#4a90e2" stroke-width="2" opacity="0.2">
+    <line x1="0" y1="540" x2="500" y2="540"/>
+    <line x1="1420" y1="540" x2="1920" y2="540"/>
+    <line x1="960" y1="0" x2="960" y2="200"/>
+    <line x1="960" y1="880" x2="960" y2="1080"/>
+  </g>
+</svg>

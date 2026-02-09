@@ -1,0 +1,53 @@
+<svg viewBox="0 0 1000 1080" xmlns="http://www.w3.org/2000/svg" preserveAspectRatio="xMidYMid slice">
+  <defs>
+    <linearGradient id="goldGradient" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" style="stop-color:#d4af37;stop-opacity:1" />
+      <stop offset="100%" style="stop-color:#8b7620;stop-opacity:1" />
+    </linearGradient>
+    
+    <linearGradient id="darkGradient" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" style="stop-color:#1a1a1a;stop-opacity:1" />
+      <stop offset="50%" style="stop-color:#2d2d2d;stop-opacity:1" />
+      <stop offset="100%" style="stop-color:#1a1a1a;stop-opacity:1" />
+    </linearGradient>
+
+    <pattern id="wavePattern" x="0" y="0" width="200" height="200" patternUnits="userSpaceOnUse">
+      <path d="M0,100 Q50,50 100,100 T200,100" fill="none" stroke="url(#goldGradient)" stroke-width="1" opacity="0.3"/>
+    </pattern>
+  </defs>
+
+  <!-- Dark background -->
+  <rect width="1000" height="1080" fill="url(#darkGradient)"/>
+
+  <!-- Gold wave pattern -->
+  <rect width="1000" height="1080" fill="url(#wavePattern)"/>
+
+  <!-- Gold accent triangle on left bottom -->
+  <polygon points="0,700 0,1080 300,1080" fill="url(#goldGradient)" opacity="0.8"/>
+
+  <!-- Geometric shapes for sophistication -->
+  <g opacity="0.3" stroke="#d4af37" stroke-width="2" fill="none">
+    <circle cx="500" cy="300" r="150"/>
+    <rect x="250" y="500" width="500" height="300" rx="10"/>
+    <line x1="300" y1="400" x2="700" y2="400"/>
+    <line x1="250" y1="650" x2="750" y2="650"/>
+  </g>
+
+  <!-- Silhouette of man in suit (abstract) -->
+  <g opacity="0.4" fill="#d4af37">
+    <!-- Head -->
+    <circle cx="500" cy="200" r="50"/>
+    <!-- Shoulders/Jacket -->
+    <path d="M 450 250 Q 500 280, 550 250 L 550 650 Q 500 700, 450 650 Z"/>
+    <!-- Chest area accent -->
+    <rect x="470" y="350" width="60" height="80" fill="#d4af37" opacity="0.6"/>
+  </g>
+
+  <!-- Text overlay -->
+  <text x="500" y="900" font-family="Arial, sans-serif" font-size="36" font-weight="bold" fill="#d4af37" text-anchor="middle" opacity="0.2">ELEGANCE</text>
+  <text x="500" y="950" font-family="Arial, sans-serif" font-size="28" fill="#d4af37" text-anchor="middle" opacity="0.15">Luxury Menswear</text>
+
+  <!-- Decorative lines -->
+  <line x1="100" y1="150" x2="900" y2="150" stroke="#d4af37" stroke-width="1" opacity="0.2"/>
+  <line x1="100" y1="930" x2="900" y2="930" stroke="#d4af37" stroke-width="1" opacity="0.2"/>
+</svg>
