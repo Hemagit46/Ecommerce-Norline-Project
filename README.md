@@ -82,18 +82,6 @@ MySQL Database
 
 ---
 
-## 📸 Screenshots
-
-Add screenshots here.
-
-- Home Page
-- Product Page
-- Login Page
-- Shopping Cart
-- Admin Dashboard (if available)
-
----
-
 ## 🔮 Future Enhancements
 
 - Payment Gateway Integration
